@@ -31,26 +31,26 @@ public class GameManager : MonoBehaviour
     public GameObject Sound2;
     public GameObject Sound3;
 
-    public GameObject LadyNeutral;
-    public GameObject LadyHappy;
-    public GameObject LadyUpset;
+    public GameObject Lady;
+    //public GameObject LadyHappy;
+    //public GameObject LadyUpset;
 
-    public GameObject ChildNeutral;
-    public GameObject ChildHappy;
-    public GameObject ChildUpset;
+    public GameObject Child;
+    //public GameObject ChildHappy;
+    //public GameObject ChildUpset;
 
-    public GameObject NerdNeutral;
-    public GameObject NerdHappy;
-    public GameObject NerdUpset;
+    public GameObject Nerd;
+    //public GameObject NerdHappy;
+    //public GameObject NerdUpset;
 
-    public GameObject GentlemanNeutral;
-    public GameObject GentlemanAngry;
+    public GameObject Gentleman;
+    //public GameObject GentlemanAngry;
 
-    public GameObject BuffGuyNeutral;
-    public GameObject BuffGuyAngry;
+    public GameObject BuffGuy;
+    //public GameObject BuffGuyAngry;
 
-    public GameObject ThespianNeutral;
-    public GameObject ThespianAngry;
+    public GameObject Thespian;
+    //public GameObject ThespianAngry;
 
     void Awake()
     {
@@ -58,6 +58,26 @@ public class GameManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+
+            // this shoudl fix the errors when changing scenes
+            // you cannot assign things in one scene when the first one they dont exist in them
+            // don't assign through the editor, assign manually
+            Child = GameObject.FindWithTag("ChildChar");
+            Lady = GameObject.FindWithTag("LadyChar");
+            Nerd = GameObject.FindWithTag("NerdChar");
+            Thespian = GameObject.FindWithTag("ThesChar");
+            BuffGuy = GameObject.FindWithTag("BuffChar");
+            Gentleman = GameObject.FindWithTag("GentChar");
+
+            HR1 = GameObject.FindWithTag("HR1");
+            HR2 = GameObject.FindWithTag("HR2");
+            HR3 = GameObject.FindWithTag("HR3");
+
+            Ghost1 = GameObject.FindWithTag("Ghost1");
+            Ghost2 = GameObject.FindWithTag("Ghost2");
+            Ghost3 = GameObject.FindWithTag("Ghost3");
+          
+            
         }
         else
         {
@@ -78,6 +98,14 @@ public class GameManager : MonoBehaviour
 
         // state 0 is home screen
         gameState = 0;
+
+        HR1.SetActive(false);
+        HR2.SetActive(false);
+        HR3.SetActive(false);
+
+        Ghost1.SetActive(false);
+        Ghost2.SetActive(false);
+        Ghost3.SetActive(false);
         
         // state 1 is dialogue
         // state 2 is choices
@@ -89,6 +117,6 @@ public class GameManager : MonoBehaviour
 
     void FixedUpdate()
     {
-        Debug.Log(gameState);
+        //Debug.Log(gameState);
     }
 }

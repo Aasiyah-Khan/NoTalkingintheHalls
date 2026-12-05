@@ -91,10 +91,24 @@ public class Dialogue2 : MonoBehaviour
     [SerializeField] private Sprite childNorm;
     [SerializeField] private Sprite gentNorm;
 
+    [SerializeField] private Sprite nerdMad;
+    [SerializeField] private Sprite ladyMad;
+    [SerializeField] private Sprite thesMad;
+    [SerializeField] private Sprite buffMad;
+    [SerializeField] private Sprite childMad;
+    [SerializeField] private Sprite gentMad;
 
-      [SerializeField] private Sprite youNorm;
+    [SerializeField] private Sprite nerdHappy;
+    [SerializeField] private Sprite ladyHappy;
+    [SerializeField] private Sprite thesHappy;
+    [SerializeField] private Sprite buffHappy;
+    [SerializeField] private Sprite childHappy;
+    [SerializeField] private Sprite gentHappy;
+    
 
-     [SerializeField] private Sprite youSpray;
+    [SerializeField] private Sprite youNorm;
+
+    [SerializeField] private Sprite youSpray;
     [SerializeField] private Sprite youShush;
 
 
@@ -314,17 +328,19 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("Wrong Choice, Loser");
                             GameManager.instance.humanChances--;
                             GameManager.instance.complete++;
-                            GameManager.instance.LadyNeutral.SetActive(false);
-                            GameManager.instance.LadyUpset.SetActive(true);
+                            
+                            //GameManager.instance.LadyNeutral.SetActive(false);
+                            //GameManager.instance.LadyUpset.SetActive(true);
+                            GameManager.instance.Lady.GetComponent<SpriteRenderer>().sprite = ladyMad;
                             if (GameManager.instance.humanChances <= 2)
                             {
                                 GameManager.instance.HR1.SetActive(true);
                             }
-                            if (GameManager.instance.humanChances <= 1)
+                            else if (GameManager.instance.humanChances <= 1)
                             {
                                 GameManager.instance.HR2.SetActive(true);
                             }
-                            if (GameManager.instance.humanChances <= 0)
+                            else if (GameManager.instance.humanChances <= 0)
                             {
                                 GameManager.instance.HR3.SetActive(true);
                                 SceneManager.LoadScene("Lose");
@@ -340,17 +356,18 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("Wrong Choice, Loser");
                             GameManager.instance.humanChances--;
                     GameManager.instance.complete++;
-                    GameManager.instance.ChildNeutral.SetActive(false);
-                            GameManager.instance.ChildUpset.SetActive(true);
+                    //GameManager.instance.ChildNeutral.SetActive(false);
+                            //GameManager.instance.ChildUpset.SetActive(true);
+                            GameManager.instance.Child.GetComponent<SpriteRenderer>().sprite = childMad;
                             if (GameManager.instance.humanChances <= 2)
                             {
                                 GameManager.instance.HR1.SetActive(true);
                             }
-                            if (GameManager.instance.humanChances <= 1)
+                            else if (GameManager.instance.humanChances <= 1)
                             {
                                 GameManager.instance.HR2.SetActive(true);
                             }
-                            if (GameManager.instance.humanChances <= 0)
+                            else if (GameManager.instance.humanChances <= 0)
                             {
                                 GameManager.instance.HR3.SetActive(true);
                                 SceneManager.LoadScene("Lose");
@@ -366,17 +383,18 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("Wrong Choice, Loser");
                             GameManager.instance.humanChances--;
                     GameManager.instance.complete++;
-                    GameManager.instance.ChildNeutral.SetActive(false);
-                            GameManager.instance.ChildUpset.SetActive(true);
+                    //GameManager.instance.ChildNeutral.SetActive(false);
+                            //GameManager.instance.ChildUpset.SetActive(true);
+                            GameManager.instance.Nerd.GetComponent<SpriteRenderer>().sprite = nerdMad;
                             if (GameManager.instance.humanChances <= 2)
                             {
                                 GameManager.instance.HR1.SetActive(true);
                             }
-                            if (GameManager.instance.humanChances <= 1)
+                            else if (GameManager.instance.humanChances <= 1)
                             {
                                 GameManager.instance.HR2.SetActive(true);
                             }
-                            if (GameManager.instance.humanChances <= 0)
+                           else if (GameManager.instance.humanChances <= 0)
                             {
                                 GameManager.instance.HR3.SetActive(true);
                                 SceneManager.LoadScene("Lose");
@@ -390,17 +408,18 @@ public class Dialogue2 : MonoBehaviour
                         case "wrongghost1":
                             GameManager.instance.ghostChances--;
                     GameManager.instance.complete++;
-                    GameManager.instance.GentlemanNeutral.SetActive(false);
-                            GameManager.instance.GentlemanAngry.SetActive(true);
+                    //GameManager.instance.GentlemanNeutral.SetActive(false);
+                            //GameManager.instance.GentlemanAngry.SetActive(true);
+                            GameManager.instance.Gentleman.GetComponent<SpriteRenderer>().sprite = gentMad;
                             if (GameManager.instance.ghostChances <= 2)
                             {
                                 GameManager.instance.Ghost1.SetActive(true);
                             }
-                            if (GameManager.instance.ghostChances <= 1)
+                            else if (GameManager.instance.ghostChances <= 1)
                             {
                                 GameManager.instance.Ghost2.SetActive(true);
                             }
-                            if (GameManager.instance.ghostChances <= 0)
+                            else if (GameManager.instance.ghostChances <= 0)
                             {
                                 GameManager.instance.Ghost3.SetActive(true);
                                 SceneManager.LoadScene("GhostLose");
@@ -414,17 +433,18 @@ public class Dialogue2 : MonoBehaviour
                         case "wrongghost2":
                             GameManager.instance.ghostChances--;
                     GameManager.instance.complete++;
-                    GameManager.instance.BuffGuyNeutral.SetActive(false);
-                            GameManager.instance.BuffGuyAngry.SetActive(true);
+                    //GameManager.instance.BuffGuyNeutral.SetActive(false);
+                            //GameManager.instance.BuffGuyAngry.SetActive(true);
+                            GameManager.instance.BuffGuy.GetComponent<SpriteRenderer>().sprite = buffMad;
                             if (GameManager.instance.ghostChances <= 2)
                             {
                                 GameManager.instance.Ghost1.SetActive(true);
                             }
-                            if (GameManager.instance.ghostChances <= 1)
+                            else if (GameManager.instance.ghostChances <= 1)
                             {
                                 GameManager.instance.Ghost2.SetActive(true);
                             }
-                            if (GameManager.instance.ghostChances <= 0)
+                            else if (GameManager.instance.ghostChances <= 0)
                             {
                                 GameManager.instance.Ghost3.SetActive(true);
                                 SceneManager.LoadScene("GhostLose");
@@ -438,18 +458,21 @@ public class Dialogue2 : MonoBehaviour
                         case "wrongghost3":
                             GameManager.instance.ghostChances--;
                     GameManager.instance.complete++;
-                    GameManager.instance.ThespianNeutral.SetActive(false);
-                            GameManager.instance.ThespianAngry.SetActive(true);
+                    //GameManager.instance.ThespianNeutral.SetActive(false);
+                            //GameManager.instance.ThespianAngry.SetActive(true);
+                            GameManager.instance.Thespian.GetComponent<SpriteRenderer>().sprite = thesMad;
                             if (GameManager.instance.ghostChances <= 2)
                             {
+                                Debug.Log("This is running right...");
                                 GameManager.instance.Ghost1.SetActive(true);
                             }
-                            if (GameManager.instance.ghostChances <= 1)
+                            else if (GameManager.instance.ghostChances <= 1)
                             {
                                 GameManager.instance.Ghost2.SetActive(true);
                             }
-                            if (GameManager.instance.ghostChances <= 0)
+                            else if (GameManager.instance.ghostChances <= 0)
                             {
+                                Debug.Log("Something is happening here...");
                                 GameManager.instance.Ghost3.SetActive(true);
                                 SceneManager.LoadScene("GhostLose");
                             }
@@ -463,8 +486,9 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("You're right!");
                             GameManager.instance.correct++;
                     GameManager.instance.complete++;
-                    GameManager.instance.LadyNeutral.SetActive(false);
-                            GameManager.instance.LadyHappy.SetActive(true);
+                    //GameManager.instance.LadyNeutral.SetActive(false);
+                            //GameManager.instance.LadyHappy.SetActive(true);
+                            GameManager.instance.Lady.GetComponent<SpriteRenderer>().sprite = ladyHappy;
                             crowd.volume -= 0.17f;
                             if (GameManager.instance.correct == 6)
                             {
@@ -480,8 +504,9 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("You're right!");
                             GameManager.instance.correct++;
                     GameManager.instance.complete++;
-                    GameManager.instance.ChildNeutral.SetActive(false);
-                            GameManager.instance.ChildHappy.SetActive(true);
+                   // GameManager.instance.ChildNeutral.SetActive(false);
+                            //GameManager.instance.ChildHappy.SetActive(true);
+                            GameManager.instance.Child.GetComponent<SpriteRenderer>().sprite = childHappy;
                             crowd.volume -= 0.17f;
                             if (GameManager.instance.correct == 6)
                             {
@@ -497,8 +522,9 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("You're right!");
                             GameManager.instance.correct++;
                     GameManager.instance.complete++;
-                    GameManager.instance.NerdNeutral.SetActive(false);
-                            GameManager.instance.NerdHappy.SetActive(true);
+                   // GameManager.instance.NerdNeutral.SetActive(false);
+                           // GameManager.instance.NerdHappy.SetActive(true);
+                           GameManager.instance.Nerd.GetComponent<SpriteRenderer>().sprite = nerdHappy;
                             crowd.volume -= 0.17f;
                             if (GameManager.instance.correct == 6)
                             {
@@ -514,7 +540,7 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("You're right!");
                             GameManager.instance.correct++;
                     GameManager.instance.complete++;
-                    GameManager.instance.GentlemanNeutral.SetActive(false);
+                    GameManager.instance.Gentleman.SetActive(false);
                             GameManager.instance.Sound1.SetActive(false);
                             crowd.volume -= 0.17f;
                             if (GameManager.instance.correct == 6)
@@ -531,7 +557,7 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("You're right!");
                             GameManager.instance.correct++;
                     GameManager.instance.complete++;
-                    GameManager.instance.BuffGuyNeutral.SetActive(false);
+                    GameManager.instance.BuffGuy.SetActive(false);
                             GameManager.instance.Sound2.SetActive(false);
                             crowd.volume -= 0.17f;
                             if (GameManager.instance.correct == 6)
@@ -548,7 +574,7 @@ public class Dialogue2 : MonoBehaviour
                             Debug.Log("You're right!");
                             GameManager.instance.correct++;
                     GameManager.instance.complete++;
-                    GameManager.instance.ThespianNeutral.SetActive(false);
+                    GameManager.instance.Thespian.SetActive(false);
                             GameManager.instance.Sound3.SetActive(false);
                             crowd.volume -= 0.15f;
                             if (GameManager.instance.correct == 6)

@@ -12,6 +12,18 @@ TagManager:
   - Gentleman
   - Buff Guy
   - Thespian
+  - HR1
+  - HR2
+  - HR3
+  - Ghost1
+  - Ghost2
+  - Ghost3
+  - ChildChar
+  - ThesChar
+  - GentChar
+  - LadyChar
+  - BuffChar
+  - NerdChar
   layers:
   - Default
   - TransparentFX

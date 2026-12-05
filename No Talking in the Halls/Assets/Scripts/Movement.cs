@@ -43,7 +43,7 @@ public class movement : MonoBehaviour
            // transform.localScale = new Vector3(-3.5f, 3.5f, 1);
         }
 
-        Debug.Log(moveSpeed);
+        //Debug.Log(moveSpeed);
 
         //animator.SetFloat("speed", Mathf.Abs(MoveInput.x));
         //animator.SetFloat("speedy", Mathf.Abs(MoveInput.y));
