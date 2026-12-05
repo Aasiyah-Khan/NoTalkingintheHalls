@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -52,14 +52,30 @@ public class GameManager : MonoBehaviour
     public GameObject Thespian;
     //public GameObject ThespianAngry;
 
-    void Awake()
-    {
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
+    void OnEnable()
+{
+    SceneManager.sceneLoaded += OnSceneLoaded;
+}
 
-            // this shoudl fix the errors when changing scenes
+void OnDisable()
+{
+    SceneManager.sceneLoaded -= OnSceneLoaded;
+}
+
+// i didnt know this function existed omg
+void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+{
+    if (scene.name == "Library")
+    {
+        FindGameObjects();
+    }
+}
+
+
+// a method to make sure all the game objects are recognized 
+void FindGameObjects()
+    {
+        // this shoudl fix the errors when changing scenes
             // you cannot assign things in one scene when the first one they dont exist in them
             // don't assign through the editor, assign manually
             Child = GameObject.FindWithTag("ChildChar");
@@ -76,7 +92,25 @@ public class GameManager : MonoBehaviour
             Ghost1 = GameObject.FindWithTag("Ghost1");
             Ghost2 = GameObject.FindWithTag("Ghost2");
             Ghost3 = GameObject.FindWithTag("Ghost3");
+
+            HR1.SetActive(false);
+            HR2.SetActive(false);
+            HR3.SetActive(false);
+
+            Ghost1.SetActive(false);
+            Ghost2.SetActive(false);
+            Ghost3.SetActive(false);
           
+    }
+
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+
+            
             
         }
         else
@@ -99,13 +133,7 @@ public class GameManager : MonoBehaviour
         // state 0 is home screen
         gameState = 0;
 
-        HR1.SetActive(false);
-        HR2.SetActive(false);
-        HR3.SetActive(false);
-
-        Ghost1.SetActive(false);
-        Ghost2.SetActive(false);
-        Ghost3.SetActive(false);
+        
         
         // state 1 is dialogue
         // state 2 is choices
